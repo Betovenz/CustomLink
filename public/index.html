@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แปลงลิงก์ · Shopee Custom Link</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Taviraj:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="topnav">
+    <a href="/index.html" class="brand"><span class="dot"></span> SP CustomLink</a>
+    <nav>
+      <a href="/index.html" class="active">แปลงลิงก์</a>
+      <a href="/channels.html">จัดการร้านค้า / คุกกี้</a>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <header class="page-head">
+      <div class="eyebrow">Affiliate Link Generator</div>
+      <h1>แปลงลิงก์ Custom Link</h1>
+      <p class="sub">
+        แปลงลิงก์สินค้า Shopee เป็น Custom Link ติดแท็ก Sub ID ได้สูงสุด 5 ค่า วางได้หลายลิงก์พร้อมกัน และคัดลอกผลลัพธ์ได้สะดวกรวดเร็ว
+      </p>
+    </header>
+
+    <!-- Store Selector Bar -->
+    <section class="store-select-bar">
+      <div class="store-select-info">
+        <label for="store-select" style="min-width: 60px;">เลือกร้าน:</label>
+        <select id="store-select">
+          <option value="">กำลังโหลดรายชื่อร้านค้า...</option>
+        </select>
+      </div>
+      <div class="store-current-meta" id="store-meta">
+        <span id="store-status-chip"></span>
+        <span id="store-affiliate-id" class="mono"></span>
+        <a href="/channels.html" class="btn btn-ghost btn-sm" title="จัดการร้านค้า">&#9881; จัดการร้านค้า</a>
+      </div>
+    </section>
+
+    <!-- Store Empty Warning Banner (hidden if stores exist) -->
+    <div id="no-store-alert" class="card" style="display:none; padding:18px 22px; border-left:4px solid var(--accent); background:var(--accent-soft);">
+      <div style="font-weight:600; color:var(--accent-ink); margin-bottom:4px;">ยังไม่มีข้อมูล Cookie ของร้านค้าในระบบ</div>
+      <div style="font-size:13.5px; color:var(--text-secondary); margin-bottom:12px;">
+        กรุณาเพิ่มร้านค้าและบันทึก Cookie ก่อน จึงจะสามารถแปลง Custom Link ได้
+      </div>
+      <a href="/channels.html" class="btn btn-primary btn-sm">ไปที่หน้าจัดการร้านค้า &rsaquo;</a>
+    </div>
+
+    <!-- Main Generator Card -->
+    <section class="card add-card">
+      <div>
+        <label>1. กำหนดค่า Sub ID (ใส่ได้สูงสุด 5 ค่า - ไม่บังคับ)</label>
+        <div class="hint" style="margin-top:2px;">ใช้สำหรับแทร็กแหล่งที่มาของยอดขาย เช่น ช่องทาง แคมเปญ หรือชื่อผู้แชร์</div>
+      </div>
+
+      <div class="sub-grid">
+        <div class="sub-field">
+          <label for="sub1">Sub ID 1</label>
+          <input type="text" id="sub1" placeholder="เช่น fb, tiktok, line">
+        </div>
+        <div class="sub-field">
+          <label for="sub2">Sub ID 2</label>
+          <input type="text" id="sub2" placeholder="เช่น page1, groupA">
+        </div>
+        <div class="sub-field">
+          <label for="sub3">Sub ID 3</label>
+          <input type="text" id="sub3" placeholder="เช่น campaign1111">
+        </div>
+        <div class="sub-field">
+          <label for="sub4">Sub ID 4</label>
+          <input type="text" id="sub4" placeholder="เช่น post_01">
+        </div>
+        <div class="sub-field">
+          <label for="sub5">Sub ID 5</label>
+          <input type="text" id="sub5" placeholder="เช่น admin_a">
+        </div>
+      </div>
+
+      <div class="links-field">
+        <div class="links-head">
+          <label for="links-input">2. ลิงก์สินค้าที่ต้องการแปลง (วางได้หลายลิงก์ บรรทัดละ 1 ลิงก์)</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="links-badge" id="link-count-badge">0 ลิงก์</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-sample-link" title="ใส่ตัวอย่างลิงก์">ตัวอย่างลิงก์</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-links" title="ล้างลิงก์">ล้าง</button>
+          </div>
+        </div>
+        <textarea id="links-input" placeholder="วางลิงก์สินค้า Shopee ที่นี่ (1 ลิงก์ต่อ 1 บรรทัด)
+ตัวอย่าง:
+https://shopee.co.th/product/160286087/28754707211
+https://shopee.co.th/product-i.12345.67890" style="min-height: 140px;"></textarea>
+      </div>
+
+      <div class="action-row">
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn btn-primary" id="btn-generate" style="padding:10px 24px; font-size:14.5px;">
+            <span id="btn-spinner" style="display:none;">⏳</span>
+            <span id="btn-text">🚀 แปลงเป็น Custom Link</span>
+          </button>
+          <button class="btn btn-ghost" id="btn-reset-all">รีเซ็ตทั้งหมด</button>
+        </div>
+        <span class="msg" id="generate-msg"></span>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="card results-card" id="results-section" style="display:none;">
+      <div class="results-header">
+        <div class="results-stats">
+          <h2 style="font-size:19px;">ผลลัพธ์ Custom Link</h2>
+          <span class="stat-pill ok" id="stat-ok">สำเร็จ 0</span>
+          <span class="stat-pill err" id="stat-err" style="display:none;">ไม่สำเร็จ 0</span>
+        </div>
+
+        <div class="results-tools">
+          <button class="btn btn-secondary btn-sm" id="btn-copy-short-all">
+            📋 คัดลอก Short Link ทั้งหมด
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btn-copy-long-all">
+            คัดลอก Long Link ทั้งหมด
+          </button>
+          <button class="btn btn-ghost btn-sm" id="btn-download-txt">
+            📥 ดาวน์โหลด .txt
+          </button>
+        </div>
+      </div>
+
+      <!-- View Switcher -->
+      <div class="result-tabs">
+        <button class="result-tab active" data-tab="list" id="tab-list-btn">มุมมองรายการละเอียด</button>
+        <button class="result-tab" data-tab="bulk" id="tab-bulk-btn">มุมมองข้อความรวม (พร้อมก็อป)</button>
+      </div>
+
+      <!-- List View -->
+      <div id="view-list" class="result-list"></div>
+
+      <!-- Bulk Textarea View -->
+      <div id="view-bulk" class="bulk-output-box" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label>Short Links ทั้งหมด (1 ลิงก์ต่อ 1 บรรทัด):</label>
+          <button class="btn btn-primary btn-sm" id="btn-bulk-copy-direct">📋 คัดลอกช่องนี้</button>
+        </div>
+        <textarea id="bulk-textarea" readonly rows="8"></textarea>
+      </div>
+    </section>
+
+    <!-- Collapsible Debug Logs -->
+    <details class="card debug-logs" id="debug-logs">
+      <summary>Debug Logs <span class="count" id="debug-logs-count">0</span></summary>
+      <div class="debug-logs-body" id="debug-logs-body"></div>
+    </details>
+  </div>
+
+  <script src="/js/logbox.js"></script>
+  <script src="/js/customlink.js"></script>
+</body>
+</html>

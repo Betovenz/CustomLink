@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จัดการร้านค้าและ Cookie · Shopee Custom Link</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Taviraj:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="topnav">
+    <a href="/index.html" class="brand"><span class="dot"></span> SP CustomLink</a>
+    <nav>
+      <a href="/index.html">แปลงลิงก์</a>
+      <a href="/channels.html" class="active">จัดการร้านค้า / คุกกี้</a>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <header class="page-head">
+      <div class="eyebrow">Store &amp; Cookie Manager</div>
+      <h1>ร้านค้าและคุกกี้ (Stores &amp; Cookies)</h1>
+      <p class="sub">
+        บันทึก Session Cookie ของแต่ละบัญชี Shopee Affiliate เพื่อใช้ในหน้าแปลงลิงก์ สามารถบันทึกได้หลายร้าน และเลือกร้านค้าเพื่อแปลงลิงก์แยกตามบัญชีได้ทันที
+      </p>
+    </header>
+
+    <!-- Add Store Card -->
+    <section class="card add-card">
+      <div>
+        <label>เพิ่มร้านค้าใหม่</label>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="label-input">ชื่อเรียกของร้านค้า (Label)</label>
+          <input type="text" id="label-input" placeholder="เช่น ร้านหลัก, เพจ Facebook, ทีมงานยิงแอด">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cookie-input">Cookie (คัดลอกจาก DevTools &rsaquo; Network &rsaquo; affiliate.shopee.co.th &rsaquo; Request Headers &rsaquo; Cookie)</label>
+        <textarea id="cookie-input" placeholder="SPC_F=...; SPC_U=...; SPC_ST=...; csrftoken=... (วางค่าทั้งหมดจาก header Cookie)"></textarea>
+        <div class="hint">
+          💡 ระบบจะเชื่อมต่อไปยัง Shopee (<span class="mono">/api/v3/user/profile</span>) โดยอัตโนมัติ เพื่อยืนยันว่า Cookie ใช้งานได้จริง พร้อมดึง Username และ Affiliate ID มาบันทึกให้อัตโนมัติ
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="is-default-input" style="width:16px; height:16px; cursor:pointer;">
+        <label for="is-default-input" style="cursor:pointer; text-transform:none; font-size:13.5px; color:var(--text-primary); font-weight:500;">
+          ตั้งเป็นร้านค้าเริ่มต้นสำหรับแปลงลิงก์
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="add-btn">
+          <span id="add-spinner" style="display:none;">⏳</span>
+          <span id="add-btn-text">บันทึกและตรวจสอบร้านค้า</span>
+        </button>
+        <span class="msg" id="add-msg"></span>
+      </div>
+    </section>
+
+    <!-- Store List -->
+    <section>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <label>รายชื่อร้านค้าที่บันทึกไว้</label>
+        <span id="store-count-badge" style="font-size:12.5px; color:var(--text-muted);"></span>
+      </div>
+      <div id="channel-list" class="channel-list"></div>
+      <div id="empty" class="empty-state card" style="display:none;">
+        ยังไม่มีร้านค้าที่บันทึกไว้ — เพิ่มร้านค้าและ Cookie แรกด้านบน
+      </div>
+    </section>
+
+    <!-- Collapsible Debug Logs -->
+    <details class="card debug-logs" id="debug-logs">
+      <summary>Debug Logs <span class="count" id="debug-logs-count">0</span></summary>
+      <div class="debug-logs-body" id="debug-logs-body"></div>
+    </details>
+  </div>
+
+  <!-- Modal for Updating Cookie -->
+  <div class="modal-overlay" id="cookie-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-store-title">อัปเดต Cookie</h3>
+        <button class="icon-btn" id="modal-close-btn">&times;</button>
+      </div>
+      <div class="field">
+        <label for="modal-cookie-input">วางค่า Cookie ใหม่:</label>
+        <textarea id="modal-cookie-input" rows="5" placeholder="วางค่า Cookie ใหม่ที่นี่..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-ghost" id="modal-cancel-btn">ยกเลิก</button>
+        <button class="btn btn-primary" id="modal-save-btn">บันทึกและตรวจสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/logbox.js"></script>
+  <script src="/js/channels.js"></script>
+</body>
+</html>
