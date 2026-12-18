@@ -40,8 +40,16 @@
     'มุมมองข้อความรวม (พร้อมก็อป)': 'Plain Text View',
     'Short Links ทั้งหมด (1 ลิงก์ต่อ 1 บรรทัด):': 'All Short Links (one per line):',
     '📋 คัดลอกช่องนี้': '📋 Copy Box',
+    'แปลงลิงก์ · Shopee Custom Link': 'Link Converter · Shopee Custom Link',
+    '⚙ จัดการร้านค้า': '⚙ Manage Stores',
+    '⚙️ จัดการร้านค้า': '⚙️ Manage Stores',
+    'ไปที่หน้าจัดการร้านค้า ›': 'Go to Store Management ›',
+    'จัดการร้านค้าและ Cookie · Shopee Custom Link': 'Manage Stores & Cookies · Shopee Custom Link',
+    'ร้านค้าและคุกกี้ (Stores & Cookies)': 'Stores & Cookies',
+    'Cookie (คัดลอกจาก DevTools › Network › affiliate.shopee.co.th › Request Headers › Cookie)': 'Cookie (Copy from DevTools › Network › affiliate.shopee.co.th › Request Headers › Cookie)',
   };
   const PH = {
+    'SPC_F=...; SPC_U=...; SPC_ST=...; csrftoken=... (วางค่าทั้งหมดจาก header Cookie)': 'SPC_F=...; SPC_U=...; SPC_ST=...; csrftoken=... (paste full Cookie header value)',
     'เช่น ร้านหลัก, เพจ Facebook, ทีมงานยิงแอด': 'e.g. Main Store, Facebook Page, Ads Team',
     'วางค่า Cookie ใหม่ที่นี่...': 'Paste new Cookie here...',
     'เช่น fb, tiktok, line': 'e.g. fb, tiktok, line',
